@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Você quer sair comigo?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap');
+
+  :root{
+    --blush: #ffe3e9;
+    --blush-deep: #ffc1cf;
+    --rose: #e8536c;
+    --rose-dark: #c23652;
+    --plum: #4a1f2b;
+    --cream: #fff8f5;
+    --gold: #e8a54b;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    width:100%;
+    overflow:hidden;
+  }
+
+  body{
+    font-family: 'Fraunces', serif;
+    background:
+      radial-gradient(circle at 20% 20%, var(--blush) 0%, transparent 45%),
+      radial-gradient(circle at 80% 30%, var(--blush-deep) 0%, transparent 50%),
+      radial-gradient(circle at 50% 90%, #ffd6de 0%, transparent 55%),
+      var(--cream);
+    position: relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* corações flutuando no fundo */
+  .heart{
+    position:absolute;
+    font-size: 22px;
+    color: var(--rose);
+    opacity: 0.18;
+    animation: float 9s ease-in-out infinite;
+    user-select:none;
+    pointer-events:none;
+  }
+  @keyframes float{
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-28px) rotate(8deg); }
+  }
+
+  .card{
+    position: relative;
+    text-align: center;
+    padding: 60px 50px;
+    z-index: 2;
+  }
+
+  .eyebrow{
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 700;
+    display:block;
+    margin-bottom: 6px;
+    transform: rotate(-3deg);
+  }
+
+  h1{
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-weight: 600;
+    color: var(--plum);
+    margin: 0 0 48px 0;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em{
+    font-style: italic;
+    color: var(--rose-dark);
+  }
+
+  .buttons{
+    display:flex;
+    gap: 22px;
+    justify-content:center;
+    align-items:center;
+    position: relative;
+    min-height: 90px;
+  }
+
+  button{
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 18px 42px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.01em;
+  }
+
+  #sim{
+    background: var(--rose);
+    color: var(--cream);
+    box-shadow: 0 10px 24px -8px rgba(200, 50, 80, 0.55);
+  }
+  #sim:hover{
+    background: var(--rose-dark);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 28px -8px rgba(200, 50, 80, 0.6);
+  }
+  #sim:active{
+    transform: translateY(0) scale(0.98);
+  }
+
+  #nao{
+    background: transparent;
+    color: var(--rose-dark);
+    border: 2px solid var(--blush-deep);
+    position: fixed;
+    z-index: 5;
+  }
+  #nao:hover{
+    background: var(--blush);
+  }
+
+  .placeholder-nao{
+    /* mantém o espaço reservado no layout quando o botão Não fica "fixed" */
+    visibility: hidden;
+    padding: 18px 42px;
+    font-size: 1.15rem;
+    border: 2px solid transparent;
+  }
+
+  .rodape{
+    margin-top: 46px;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--rose-dark);
+    opacity: 0.7;
+  }
+
+  #contador{
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="eyebrow">uma pergunta importante</span>
+    <h1>Você quer <em>sair</em> comigo?</h1>
+
+    <div class="buttons">
+      <button id="sim">Sim ❤️</button>
+      <button class="placeholder-nao">Não</button>
+      <button id="nao">Não</button>
+    </div>
+
+    <div class="rodape" id="rodape" style="visibility:hidden;">
+      já são <span id="contador">0</span> tentativas de fugir 🏃
+    </div>
+  </div>
+
+<script>
+  const botaoNao = document.getElementById('nao');
+  const botaoSim = document.getElementById('sim');
+  const rodape = document.getElementById('rodape');
+  const contadorEl = document.getElementById('contador');
+  let tentativas = 0;
+
+  function fugir(){
+    const margem = 16;
+    const largura = botaoNao.offsetWidth || 140;
+    const altura = botaoNao.offsetHeight || 60;
+
+    const maxX = window.innerWidth - largura - margem;
+    const maxY = window.innerHeight - altura - margem;
+
+    const novoX = Math.max(margem, Math.random() * maxX);
+    const novoY = Math.max(margem, Math.random() * maxY);
+
+    botaoNao.style.left = novoX + 'px';
+    botaoNao.style.top = novoY + 'px';
+
+    tentativas++;
+    contadorEl.textContent = tentativas;
+    rodape.style.visibility = 'visible';
+  }
+
+  botaoNao.addEventListener('mouseenter', fugir);
+  botaoNao.addEventListener('touchstart', function(e){
+    e.preventDefault();
+    fugir();
+  }, { passive: false });
+
+  // posição inicial do botão Não (ao lado do Sim, no fluxo normal)
+  window.addEventListener('load', function(){
+    const rectPlaceholder = document.querySelector('.placeholder-nao').getBoundingClientRect();
+    botaoNao.style.left = rectPlaceholder.left + 'px';
+    botaoNao.style.top = rectPlaceholder.top + 'px';
+  });
+
+  window.addEventListener('resize', function(){
+    const rect = botaoNao.getBoundingClientRect();
+    const maxX = window.innerWidth - rect.width - 16;
+    const maxY = window.innerHeight - rect.height - 16;
+    if (rect.left > maxX) botaoNao.style.left = Math.max(16, maxX) + 'px';
+    if (rect.top > maxY) botaoNao.style.top = Math.max(16, maxY) + 'px';
+  });
+
+  botaoSim.addEventListener('click', function(){
+    window.open('https://www.youtube.com/watch?v=izGwDsrQ1eQ', '_blank');
+  });
+
+  // corações flutuantes decorativos
+  const emojis = ['♥', '♡'];
+  for (let i = 0; i < 14; i++){
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.top = Math.random() * 100 + 'vh';
+    h.style.fontSize = (14 + Math.random() * 20) + 'px';
+    h.style.animationDelay = (Math.random() * 6) + 's';
+    h.style.animationDuration = (7 + Math.random() * 5) + 's';
+    document.body.appendChild(h);
+  }
+</script>
+
+</body>
+</html>
